@@ -1,4 +1,4 @@
-namespace core;
+namespace agent_anthropic_core;
 
 import std;
 

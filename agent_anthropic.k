@@ -1,7 +1,7 @@
 namespace agent_anthropic;
 
 import std;
-import .internal.core;
+import .internal.agent_anthropic_core;
 
 struct MessageReceipt {
     ok:               bool = false,
@@ -20,7 +20,7 @@ fn anthropic_diagnostic(rc: i64) -> const u8[:] {
 
 // roles: 1=user, 2=assistant
 fn send_messages(roles: const i64[:], prompt_tokens: i64, max_tokens: i64, budget_left: i64) -> MessageReceipt {
-    if !core::roles_alternate(roles) {
+    if !agent_anthropic_core::roles_alternate(roles) {
         return MessageReceipt { ok: false, rc: 1, remaining_budget: budget_left, .. };
     }
     if prompt_tokens < 1 || max_tokens < 1 {
