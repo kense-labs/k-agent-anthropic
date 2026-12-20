@@ -1,0 +1,8 @@
+{
+  "scope": "Anthropic Messages 接口请求校验与预算扣减适配器，校验 user/assistant 交替角色序列与 max_tokens 预算。",
+  "domain": "角色序列合法性、max_tokens 与剩余令牌预算组合共 24 组状态，预算不足时拒绝发送且不扣费。",
+  "mutant": [
+    "    if need > budget_left {",
+    "    if need >= budget_left {"
+  ]
+}
