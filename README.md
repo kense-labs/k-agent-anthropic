@@ -1,6 +1,6 @@
 # k-agent-anthropic
 
-K1763 · 消息接口适配 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1763 · 消息接口适配 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Anthropic Messages 接口请求校验与预算扣减适配器，校验 user/assistant 交替角色序列与 max_tokens 预算。
 
@@ -11,7 +11,7 @@ Anthropic Messages 接口请求校验与预算扣减适配器，校验 user/assi
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import agent_anthropic;`：
 
 ```sh
-k add kense-labs/k-agent-anthropic --version "^0.1.0"
+k add kense-labs/k-agent-anthropic --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `945c601425026b39f9b9449ae5be4cc7b277409b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `6c2567ac0e7bf125bfc7099e5a9213d2079e2759`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Anthropic Messages 接口请求校验与预算扣减适配器，校验 user/assistant 交替角色序列与 max_tokens 预算。
 - [独立判据及枚举](model.k) 生成 10 个观察值，期望为真的有 3 个，为假的有 7 个。
 - 输入边界为角色序列合法性、max_tokens 与剩余令牌预算组合共 24 组状态，预算不足时拒绝发送且不扣费。
