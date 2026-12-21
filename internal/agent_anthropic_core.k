@@ -2,7 +2,7 @@ namespace agent_anthropic_core;
 
 import std;
 
-fn roles_alternate(roles: const i64[:]) -> bool {
+inline fn roles_alternate(roles: const i64[:]) -> bool {
     if roles.len < 1 || roles[0] != 1 { return false; }
     for i in 1..roles.len {
         if roles[i] != 1 && roles[i] != 2 { return false; }

@@ -11,7 +11,7 @@ struct MessageReceipt {
     stop_reason:      i64  = 0, // 1=end_turn, 2=max_tokens
 }
 
-fn anthropic_diagnostic(rc: i64) -> const u8[:] {
+inline fn anthropic_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "roles must start/end with user(1) and alternate with assistant(2)"; }
     if rc == 2 { return "invalid prompt_tokens or max_tokens"; }
@@ -19,7 +19,7 @@ fn anthropic_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // roles: 1=user, 2=assistant
-fn send_messages(roles: const i64[:], prompt_tokens: i64, max_tokens: i64, budget_left: i64) -> MessageReceipt {
+inline fn send_messages(roles: const i64[:], prompt_tokens: i64, max_tokens: i64, budget_left: i64) -> MessageReceipt {
     if !agent_anthropic_core::roles_alternate(roles) {
         return MessageReceipt { ok: false, rc: 1, remaining_budget: budget_left, .. };
     }
